@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TEL Learning Hub</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="loading">
+  <div class="loader">
+    <div class="loader-logo">TEL</div>
+    <div class="spinner"></div>
+    <p>กำลังเข้าสู่ TEL Learning Hub...</p>
+  </div>
+</div>
+
+<div class="background">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<header class="topbar">
+
+  <div class="brand">
+    <div class="brand-icon">TEL</div>
+
+    <div>
+      <strong>TEL</strong>
+      <small>Learning Hub</small>
+    </div>
+  </div>
+
+  <div class="header-actions">
+
+    <button id="themeBtn" onclick="toggleTheme()">
+      🌙
+    </button>
+
+    <button
+      id="logoutBtn"
+      class="logout hidden"
+      onclick="logout()">
+      ออกจากระบบ
+    </button>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     LANDING
+========================= -->
+
+<main id="landing" class="page">
+
+  <section class="hero">
+
+    <div class="hero-badge">
+      ✨ TEL SPECIAL CLASS
+    </div>
+
+    <h1>
+      TEL
+      <span>Learning Hub</span>
+    </h1>
+
+    <p>
+      ระบบติดตามคะแนนสำหรับนักเรียน
+      ผู้ปกครอง และคุณครู
+    </p>
+
+    <div class="hero-buttons">
+
+      <button
+        class="primary-btn"
+        onclick="showLogin('parent')">
+        👨‍👩‍👧 ผู้ปกครอง
+      </button>
+
+      <button
+        class="secondary-btn"
+        onclick="showLogin('teacher')">
+        👨‍🏫 ครู
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <section class="feature-grid">
+
+    <div class="feature-card">
+      <div>📊</div>
+      <h3>ติดตามคะแนน</h3>
+      <p>ดูคะแนนของนักเรียนได้ง่ายและรวดเร็ว</p>
+    </div>
+
+    <div class="feature-card">
+      <div>📚</div>
+      <h3>หลายรายวิชา</h3>
+      <p>จัดการคะแนนแยกตามรายวิชา</p>
+    </div>
+
+    <div class="feature-card">
+      <div>⚡</div>
+      <h3>อัปเดตทันที</h3>
+      <p>คะแนนที่บันทึกจะแสดงในระบบ</p>
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<section id="loginPage" class="page hidden">
+
+  <div class="login-card">
+
+    <button class="back-btn" onclick="backHome()">
+      ← กลับ
+    </button>
+
+    <div id="loginIcon" class="login-icon">
+      👨‍👩‍👧
+    </div>
+
+    <h2 id="loginTitle">
+      ผู้ปกครอง
+    </h2>
+
+    <p id="loginSubtitle">
+      เข้าสู่ระบบเพื่อตรวจสอบคะแนน
+    </p>
+
+    <form onsubmit="handleLogin(event)">
+
+      <label>ชื่อผู้ใช้</label>
+
+      <input
+        id="username"
+        type="text"
+        placeholder="กรอกชื่อผู้ใช้"
+        autocomplete="username"
+        required>
+
+      <label>PIN</label>
+
+      <input
+        id="pin"
+        type="password"
+        inputmode="numeric"
+        placeholder="กรอก PIN"
+        required>
+
+      <button class="login-btn">
+        เข้าสู่ระบบ →
+      </button>
+
+    </form>
+
+    <div id="loginError"></div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     PARENT DASHBOARD
+========================= -->
+
+<section id="parentPage" class="page hidden">
+
+  <div class="dashboard">
+
+    <div class="welcome-card">
+
+      <div>
+        <small>WELCOME BACK</small>
+
+        <h1>
+          สวัสดี <span id="parentName">ผู้ปกครอง</span> 👋
+        </h1>
+
+        <p>
+          ตรวจสอบคะแนนของนักเรียนได้ที่นี่
+        </p>
+      </div>
+
+      <div class="student-badge">
+        <span>นักเรียน</span>
+        <strong id="studentName">-</strong>
+        <small id="studentRoom">-</small>
+      </div>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <span>📚</span>
+        <small>วิชาที่เปิด</small>
+        <strong id="activeSubjects">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>📊</span>
+        <small>คะแนนเฉลี่ย</small>
+        <strong id="averageScore">-</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>🏆</span>
+        <small>คะแนนสูงสุด</small>
+        <strong id="highestScore">-</strong>
+      </div>
+
+    </div>
+
+
+    <div class="section-title">
+      <div>
+        <small>MY RESULTS</small>
+        <h2>📚 คะแนนรายวิชา</h2>
+      </div>
+    </div>
+
+    <div id="parentSubjects" class="subject-grid"></div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     TEACHER DASHBOARD
+========================= -->
+
+<section id="teacherPage" class="page hidden">
+
+  <div class="dashboard">
+
+    <div class="teacher-header">
+
+      <div>
+        <small>TEACHER PORTAL</small>
+
+        <h1>
+          สวัสดี <span id="teacherName">คุณครู</span> 👋
+        </h1>
+
+        <p>
+          จัดการคะแนนและสถานะรายวิชา
+        </p>
+      </div>
+
+      <div class="teacher-subject">
+        วิชาของคุณ
+        <strong id="teacherSubject">-</strong>
+      </div>
+
+    </div>
+
+
+    <div class="teacher-panel">
+
+      <div class="panel-header">
+
+        <div>
+          <small>SUBJECT STATUS</small>
+          <h2>📚 เปิด / ปิดรายวิชา</h2>
+        </div>
+
+      </div>
+
+      <div id="teacherSubjects"></div>
+
+    </div>
+
+
+    <div class="teacher-panel">
+
+      <div class="panel-header">
+
+        <div>
+          <small>SCORE ENTRY</small>
+          <h2>📝 กรอกคะแนน</h2>
+        </div>
+
+        <select id="teacherSubjectSelect"
+          onchange="loadScoreTable()">
+        </select>
+
+      </div>
+
+      <div class="score-hint">
+        💡 กรอกคะแนนแล้วกด <b>Enter</b>
+        เพื่อไปยังนักเรียนคนถัดไป
+      </div>
+
+      <div class="score-table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>เลขที่</th>
+              <th>ชื่อ</th>
+              <th>ห้อง</th>
+              <th>คะแนน / 100</th>
+              <th>สถานะ</th>
+            </tr>
+          </thead>
+
+          <tbody id="scoreTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     TOAST
+========================= -->
+
+<div id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

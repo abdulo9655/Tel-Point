@@ -1,353 +1,217 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>TEL Learning Hub</title>
-
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<title>TEL Hub | ระบบลงคะแนนนักเรียน</title>
+<meta name="claude:search" content="TEL Hub ระบบลงคะแนนนักเรียนสำหรับครู เข้าสู่ระบบด้วยชื่อครูและรหัสผ่านส่วนตัว ลงคะแนนรายบุคคลหรือทั้งชั้น ดูสรุปผล ค่าเฉลี่ย การกระจายเกรด ส่งออก CSV เปลี่ยนรหัสผ่าน ดีไซน์ทางการโทนกรมท่าและทอง เชื่อม Google Sheets ได้">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#1b2438;--mute:#5d6678;--navy:#17284d;--navy2:#22397a;--gold:#b58a2e;--line:#d8deea;--ok:#1e7a4d;--okbg:#e3f4ea;--err:#b3261e;--field:#f8f9fc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#e8ecf6;--mute:#9aa5bf;--navy:#0c1630;--navy2:#5f7fe0;--gold:#d9ad55;--line:#2c3758;--ok:#6fd6a0;--okbg:#17372a;--err:#ff8a80;--field:#121a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#18203a;--ink:#e8ecf6;--mute:#9aa5bf;--navy:#0c1630;--navy2:#5f7fe0;--gold:#d9ad55;--line:#2c3758;--ok:#6fd6a0;--okbg:#17372a;--err:#ff8a80;--field:#121a31;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',sans-serif;font-size:16px;line-height:1.6}
+header{color:#fff;border-bottom:4px solid var(--gold);padding:16px 20px;background:radial-gradient(900px 220px at 88% -50%,rgba(230,196,111,.4),transparent),linear-gradient(135deg,#0c1834,#1d3470)}
+.hd{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.crest{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,#f0d588,#b58a2e);color:#13203f;display:grid;place-items:center;font-family:'Noto Serif Thai',serif;font-weight:700;font-size:27px;box-shadow:0 0 0 3px rgba(230,196,111,.35);flex:none}
+.brand{font-family:'Noto Serif Thai',serif;font-size:27px;font-weight:700;letter-spacing:.05em;color:#f1d58a;line-height:1.1}
+h1{font-size:15px;font-weight:600;margin:0}
+.ur{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px}
+.ur .nm{font-weight:600;margin-right:6px}
+.hb{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:5px 12px;cursor:pointer}
+.hb:hover{background:rgba(255,255,255,.22)}
+main{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:26px;box-shadow:0 12px 32px rgba(23,40,77,.12)}
+.lgc{max-width:440px;margin:24px auto 0}
+h2{font-family:'Noto Serif Thai',serif;font-size:20px;margin:0 0 4px;color:var(--navy2)}
+.lead{color:var(--mute);margin:0 0 18px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+select,input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.btn{font:inherit;font-weight:600;background:var(--navy2);color:#fff;border:0;border-radius:4px;padding:10px 22px;cursor:pointer;margin-top:16px}
+.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-right:8px}
+.err{color:var(--err);min-height:22px;margin:8px 0 0;font-size:14.5px}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:5px;border:0;background:none;color:var(--navy2);font:inherit;font-size:14px;cursor:pointer;padding:4px 8px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tb{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 18px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tb[aria-selected="true"]{color:var(--navy2);border-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>div{flex:1;min-width:180px}.row .btn{margin-top:0}
+.who{display:flex;flex-wrap:wrap;gap:6px 24px;background:var(--field);border:1px solid var(--line);border-left:4px solid var(--gold);padding:10px 16px;margin:16px 0;font-size:15px}.who span{color:var(--mute)}
+.tw{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:520px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:9px 12px;font-size:14.5px}
+td{padding:8px 12px;border-bottom:1px solid var(--line)}td input{width:92px;text-align:center;padding:7px}
+td.g,th.c{text-align:center}td.g{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.sb{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:10px 14px}.sb small{color:var(--mute);display:block}.sb b{font-family:'Noto Serif Thai',serif;font-size:24px;color:var(--navy2)}
+.dist{display:flex;align-items:flex-end;gap:8px;height:120px;margin:8px 0 4px;padding:0 4px}
+.dc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.dc i{display:block;width:100%;background:linear-gradient(var(--gold),#8f6a1c);border-radius:3px 3px 0 0;min-height:2px}
+.dl{display:flex;gap:8px;padding:0 4px;font-size:13px;color:var(--mute)}.dl span{flex:1;text-align:center}
+.ov{position:fixed;inset:0;background:rgba(10,16,32,.6);display:none;place-items:center;padding:20px;z-index:20}.ov.show{display:grid}
+.bx{background:var(--card);border-radius:8px;padding:28px;max-width:400px;width:100%;border-top:5px solid var(--ok);animation:pop .35s ease}
+.bx.c{text-align:center}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.ck{width:68px;height:68px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:38px;font-weight:700}
+.bx h3{font-family:'Noto Serif Thai',serif;margin:0 0 6px;font-size:21px;color:var(--ok)}.bx p{margin:0;color:var(--mute)}
+#load{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 35%,#1d3470,#0a1530);color:#fff;transition:opacity .5s}
+#load.out{opacity:0;pointer-events:none}.lw{text-align:center;padding:20px}
+.ring{width:104px;height:104px;margin:0 auto 22px;border-radius:50%;border:3px solid rgba(230,196,111,.22);border-top-color:#e6c46f;display:grid;place-items:center;animation:spin 1.1s linear infinite}
+.ring i{font-style:normal;font-family:'Noto Serif Thai',serif;font-weight:700;font-size:44px;color:#f1d58a;animation:spin 1.1s linear infinite reverse}
+.lb{font-family:'Noto Serif Thai',serif;font-size:36px;font-weight:700;letter-spacing:.06em;color:#f1d58a}.ls{opacity:.8;margin:2px 0 22px}
+.bar{width:220px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);margin:0 auto 12px;overflow:hidden}
+.bar u{display:block;height:100%;width:40%;background:linear-gradient(90deg,#b58a2e,#f0d588);border-radius:4px;animation:slide 1.2s ease-in-out infinite}
+.lt{font-size:14px;opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+@media (prefers-reduced-motion:reduce){.ring,.ring i,.bar u,.bx{animation:none}}
+@media (max-width:560px){.card{padding:18px}.ur{margin-left:0}}
+td.z{color:var(--err);background:rgba(179,38,30,.1)}.bx p{white-space:pre-line}
+</style>
 </head>
-
 <body>
+<div id="load"><div class="lw"><div class="ring"><i>T</i></div><div class="lb">TEL Hub</div><div class="ls">ระบบลงคะแนนนักเรียน</div><div class="bar"><u></u></div><div class="lt" id="lt">กำลังเตรียมระบบ…</div></div></div>
 
-<div id="loading">
-  <div class="loader">
-    <div class="loader-logo">TEL</div>
-    <div class="spinner"></div>
-    <p>กำลังเข้าสู่ TEL Learning Hub...</p>
-  </div>
+<header><div class="hd"><div class="crest">T</div><div><div class="brand">TEL Hub</div><h1>ระบบลงคะแนนนักเรียน</h1></div>
+<div class="ur" id="ur" hidden><span class="nm" id="un"></span><button class="hb" id="chp">เปลี่ยนรหัสผ่าน</button><button class="hb" id="lo">ออกจากระบบ</button></div></div></header>
+
+<main>
+<section class="card lgc" id="lg">
+<h2>เข้าสู่ระบบสำหรับครู</h2><p class="lead">เลือกชื่อและกรอกรหัสผ่านส่วนตัวของครู</p>
+<div class="who" id="cl" hidden></div><div id="lf"><label for="tn">ชื่อครูผู้สอน</label><select id="tn"><option value="">— เลือกชื่อครู —</option></select>
+<label for="tp">รหัสผ่าน</label><div class="pw"><input id="tp" type="password" autocomplete="current-password"><button type="button" id="eye">แสดง</button></div>
+<p class="err" id="e1" role="alert"></p><button class="btn" id="lgo">เข้าสู่ระบบ</button></div>
+</section>
+
+<section class="card" id="app" hidden>
+<div class="tabs" role="tablist"><button class="tb" role="tab">ลงคะแนนรายบุคคล</button><button class="tb" role="tab">ลงคะแนนทั้งชั้น</button><button class="tb" role="tab">สรุปผลและรายงาน</button></div>
+
+<div id="p0">
+<h2>ลงคะแนนรายบุคคล</h2><p class="lead">พิมพ์รหัสหรือชื่อนักเรียน แล้วกรอกคะแนนทุกวิชาที่สอน</p>
+<div class="row"><div><label for="sid" style="margin-top:0">รหัสนักเรียน</label><input id="sid" list="dl" autocomplete="off" placeholder="เช่น 10234"><datalist id="dl"></datalist></div><button class="btn" id="fnd">ค้นหา</button></div>
+<p class="err" id="e2" role="alert"></p>
+<div id="one" hidden><div class="who" id="wh"></div><div class="tw"><table><thead><tr><th>รหัสวิชา</th><th>ชื่อวิชา</th><th class="c">คะแนนเต็ม</th><th class="c">คะแนนที่ได้</th><th class="c">เกรด</th></tr></thead><tbody id="orows"></tbody></table></div>
+<p class="err" id="e3" role="alert"></p><button class="btn" id="sv0">บันทึกคะแนน</button></div>
 </div>
 
-<div class="background">
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
+<div id="p1" hidden>
+<h2>ลงคะแนนทั้งชั้น</h2><p class="lead">เลือกวิชาและชั้น แล้วกรอกคะแนนนักเรียนทั้งรายการในครั้งเดียว</p>
+<div class="row"><div><label for="s2" style="margin-top:0">วิชา</label><select id="s2"></select></div><div><label for="c2" style="margin-top:0">ชั้น</label><select id="c2"></select></div></div>
+<div class="tw"><table><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ชั้น</th><th class="c">คะแนน</th><th class="c">เกรด</th></tr></thead><tbody id="crows"></tbody></table></div>
+<p class="err" id="e4" role="alert"></p><button class="btn" id="sv1">บันทึกทั้งหมด</button>
 </div>
 
-<header class="topbar">
-
-  <div class="brand">
-    <div class="brand-icon">TEL</div>
-
-    <div>
-      <strong>TEL</strong>
-      <small>Learning Hub</small>
-    </div>
-  </div>
-
-  <div class="header-actions">
-
-    <button id="themeBtn" onclick="toggleTheme()">
-      🌙
-    </button>
-
-    <button
-      id="logoutBtn"
-      class="logout hidden"
-      onclick="logout()">
-      ออกจากระบบ
-    </button>
-
-  </div>
-
-</header>
-
-
-<!-- =========================
-     LANDING
-========================= -->
-
-<main id="landing" class="page">
-
-  <section class="hero">
-
-    <div class="hero-badge">
-      ✨ TEL SPECIAL CLASS
-    </div>
-
-    <h1>
-      TEL
-      <span>Learning Hub</span>
-    </h1>
-
-    <p>
-      ระบบติดตามคะแนนสำหรับนักเรียน
-      ผู้ปกครอง และคุณครู
-    </p>
-
-    <div class="hero-buttons">
-
-      <button
-        class="primary-btn"
-        onclick="showLogin('parent')">
-        👨‍👩‍👧 ผู้ปกครอง
-      </button>
-
-      <button
-        class="secondary-btn"
-        onclick="showLogin('teacher')">
-        👨‍🏫 ครู
-      </button>
-
-    </div>
-
-  </section>
-
-
-  <section class="feature-grid">
-
-    <div class="feature-card">
-      <div>📊</div>
-      <h3>ติดตามคะแนน</h3>
-      <p>ดูคะแนนของนักเรียนได้ง่ายและรวดเร็ว</p>
-    </div>
-
-    <div class="feature-card">
-      <div>📚</div>
-      <h3>หลายรายวิชา</h3>
-      <p>จัดการคะแนนแยกตามรายวิชา</p>
-    </div>
-
-    <div class="feature-card">
-      <div>⚡</div>
-      <h3>อัปเดตทันที</h3>
-      <p>คะแนนที่บันทึกจะแสดงในระบบ</p>
-    </div>
-
-  </section>
-
+<div id="p2" hidden>
+<h2>สรุปผลและรายงาน</h2><p class="lead">ดูค่าสถิติ การกระจายเกรด และส่งออกรายชื่อเป็นไฟล์ CSV</p>
+<div class="row"><div><label for="s4" style="margin-top:0">วิชา</label><select id="s4"></select></div><div><label for="q" style="margin-top:0">ค้นหารหัสหรือชื่อ</label><input id="q"></div><button class="btn" id="csv">ส่งออก CSV</button></div>
+<div class="stats" id="stats"></div>
+<div class="dist" id="dist"></div><div class="dl" id="dlb"></div>
+<div class="tw"><table><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ชั้น</th><th class="c">คะแนน</th><th class="c">เกรด</th></tr></thead><tbody id="srows"></tbody></table></div>
+</div>
+</section>
 </main>
 
-
-<!-- =========================
-     LOGIN
-========================= -->
-
-<section id="loginPage" class="page hidden">
-
-  <div class="login-card">
-
-    <button class="back-btn" onclick="backHome()">
-      ← กลับ
-    </button>
-
-    <div id="loginIcon" class="login-icon">
-      👨‍👩‍👧
-    </div>
-
-    <h2 id="loginTitle">
-      ผู้ปกครอง
-    </h2>
-
-    <p id="loginSubtitle">
-      เข้าสู่ระบบเพื่อตรวจสอบคะแนน
-    </p>
-
-    <form onsubmit="handleLogin(event)">
-
-      <label>ชื่อผู้ใช้</label>
-
-      <input
-        id="username"
-        type="text"
-        placeholder="กรอกชื่อผู้ใช้"
-        autocomplete="username"
-        required>
-
-      <label>PIN</label>
-
-      <input
-        id="pin"
-        type="password"
-        inputmode="numeric"
-        placeholder="กรอก PIN"
-        required>
-
-      <button class="login-btn">
-        เข้าสู่ระบบ →
-      </button>
-
-    </form>
-
-    <div id="loginError"></div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     PARENT DASHBOARD
-========================= -->
-
-<section id="parentPage" class="page hidden">
-
-  <div class="dashboard">
-
-    <div class="welcome-card">
-
-      <div>
-        <small>WELCOME BACK</small>
-
-        <h1>
-          สวัสดี <span id="parentName">ผู้ปกครอง</span> 👋
-        </h1>
-
-        <p>
-          ตรวจสอบคะแนนของนักเรียนได้ที่นี่
-        </p>
-      </div>
-
-      <div class="student-badge">
-        <span>นักเรียน</span>
-        <strong id="studentName">-</strong>
-        <small id="studentRoom">-</small>
-      </div>
-
-    </div>
-
-
-    <div class="stats-grid">
-
-      <div class="stat-card">
-        <span>📚</span>
-        <small>วิชาที่เปิด</small>
-        <strong id="activeSubjects">0</strong>
-      </div>
-
-      <div class="stat-card">
-        <span>📊</span>
-        <small>คะแนนเฉลี่ย</small>
-        <strong id="averageScore">-</strong>
-      </div>
-
-      <div class="stat-card">
-        <span>🏆</span>
-        <small>คะแนนสูงสุด</small>
-        <strong id="highestScore">-</strong>
-      </div>
-
-    </div>
-
-
-    <div class="section-title">
-      <div>
-        <small>MY RESULTS</small>
-        <h2>📚 คะแนนรายวิชา</h2>
-      </div>
-    </div>
-
-    <div id="parentSubjects" class="subject-grid"></div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     TEACHER DASHBOARD
-========================= -->
-
-<section id="teacherPage" class="page hidden">
-
-  <div class="dashboard">
-
-    <div class="teacher-header">
-
-      <div>
-        <small>TEACHER PORTAL</small>
-
-        <h1>
-          สวัสดี <span id="teacherName">คุณครู</span> 👋
-        </h1>
-
-        <p>
-          จัดการคะแนนและสถานะรายวิชา
-        </p>
-      </div>
-
-      <div class="teacher-subject">
-        วิชาของคุณ
-        <strong id="teacherSubject">-</strong>
-      </div>
-
-    </div>
-
-
-    <div class="teacher-panel">
-
-      <div class="panel-header">
-
-        <div>
-          <small>SUBJECT STATUS</small>
-          <h2>📚 เปิด / ปิดรายวิชา</h2>
-        </div>
-
-      </div>
-
-      <div id="teacherSubjects"></div>
-
-    </div>
-
-
-    <div class="teacher-panel">
-
-      <div class="panel-header">
-
-        <div>
-          <small>SCORE ENTRY</small>
-          <h2>📝 กรอกคะแนน</h2>
-        </div>
-
-        <select id="teacherSubjectSelect"
-          onchange="loadScoreTable()">
-        </select>
-
-      </div>
-
-      <div class="score-hint">
-        💡 กรอกคะแนนแล้วกด <b>Enter</b>
-        เพื่อไปยังนักเรียนคนถัดไป
-      </div>
-
-      <div class="score-table-wrap">
-
-        <table>
-
-          <thead>
-            <tr>
-              <th>เลขที่</th>
-              <th>ชื่อ</th>
-              <th>ห้อง</th>
-              <th>คะแนน / 100</th>
-              <th>สถานะ</th>
-            </tr>
-          </thead>
-
-          <tbody id="scoreTable"></tbody>
-
-        </table>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     TOAST
-========================= -->
-
-<div id="toast"></div>
-
-
-<script src="script.js"></script>
-
+<div class="ov" id="badge" role="dialog" aria-modal="true"><div class="bx c"><div class="ck">✓</div><h3>บันทึกสำเร็จ</h3><p id="bmsg"></p><button class="btn" id="next">ตกลง</button></div></div>
+
+<div class="ov" id="pwm" role="dialog" aria-modal="true"><div class="bx" style="border-top-color:var(--gold)"><h2>เปลี่ยนรหัสผ่าน</h2>
+<label for="op">รหัสผ่านเดิม</label><input id="op" type="password"><label for="np">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label><input id="np" type="password"><label for="np2">ยืนยันรหัสผ่านใหม่</label><input id="np2" type="password">
+<p class="err" id="e5" role="alert"></p><button class="btn ghost" id="pc">ยกเลิก</button><button class="btn" id="ps">บันทึกรหัสผ่านใหม่</button></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var GAS=window.google&&google.script&&google.script.run;
+var API_URL="https://script.google.com/macros/s/AKfycbweBptsJ2lsYekjlmrp6tmueVu9e3iHknECtPOR6eTQ8dbE07QQGVQiF0CAEuZaQvIFTg/exec";
+function api(fn,a,ok,bad){
+if(GAS){var r=GAS.withSuccessHandler(ok).withFailureHandler(function(e){bad(e&&e.message?e.message:String(e))});r[fn].apply(r,a);return}
+fetch(API_URL,{method:"POST",body:JSON.stringify({fn:fn,args:a})}).then(function(r){return r.json()}).then(function(d){if(d.ok)ok(d.data);else bad(d.error)}).catch(function(){bad("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง")})}
+/* ---- ตัวช่วย ---- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function grade(p){return p>=80?4:p>=75?3.5:p>=70?3:p>=65?2.5:p>=60?2:p>=55?1.5:p>=50?1:0}
+function err(id,m){$(id).textContent=m||""}
+function hideLoad(){var l=$("load");l.classList.add("out");setTimeout(function(){if(l.classList.contains("out"))l.style.display="none"},520)}
+function showLoad(t){var l=$("load");$("lt").textContent=t;l.style.display="grid";void l.offsetWidth;l.classList.remove("out")}
+function badge(m){$("bmsg").textContent=m;$("badge").className="ov show";$("next").focus()}
+var me="",tok="",subs=[],studs={},sc={},F={},N={},cur="",idle;
+function call(fn,a,ok,bad){api(fn,a,ok,function(m){if(/หมดอายุ/.test(m)){hideLoad();out(m)}else bad(m)})}
+/* ---- เข้า/ออกระบบ ---- */
+$("eye").onclick=function(){var t=$("tp").type==="password";$("tp").type=t?"text":"password";$("eye").textContent=t?"ซ่อน":"แสดง"};
+$("tp").addEventListener("keydown",function(e){if(e.key==="Enter")$("lgo").click()});
+$("lgo").onclick=function(){var n=$("tn").value,p=$("tp").value;if(!n||!p){err("e1","กรุณาเลือกชื่อครูและกรอกรหัสผ่าน");return}
+err("e1");showLoad("กำลังตรวจสอบรหัสผ่าน…");
+api("login",[n,p],function(d){hideLoad();start(d)},function(m){hideLoad();err("e1",m);$("tp").value=""})};
+function start(d){me=d.name;tok=d.token;subs=d.subjects;studs=d.students;sc=d.scores||{};F={};N={};
+subs.forEach(function(s){F[s[0]]=s[2];N[s[0]]=s[1]});
+$("tp").value="";$("un").textContent=me;$("ur").hidden=false;
+var so=subs.map(function(s){return'<option value="'+esc(s[0])+'">'+esc(s[0]+" "+s[1])+'</option>'}).join("");$("s2").innerHTML=so;$("s4").innerHTML=so;
+var cl=[];Object.keys(studs).forEach(function(i){if(cl.indexOf(studs[i][1])<0)cl.push(studs[i][1])});cl.sort();
+$("c2").innerHTML='<option value="">ทุกชั้น</option>'+cl.map(function(c){return'<option>'+esc(c)+'</option>'}).join("");
+$("dl").innerHTML=Object.keys(studs).map(function(i){return'<option value="'+esc(i)+'">'+esc(studs[i][0])+'</option>'}).join("");
+$("lg").hidden=true;$("app").hidden=false;tab(0);resetIdle()}
+function out(m){if(tok)api("logout",[tok],function(){},function(){});tok="";me="";sc={};clearTimeout(idle);
+$("ur").hidden=true;$("app").hidden=true;$("lg").hidden=false;$("one").hidden=true;$("sid").value="";$("badge").className="ov";$("pwm").className="ov";err("e1",m||"")}
+$("lo").onclick=function(){out("")};
+function resetIdle(){clearTimeout(idle);idle=setTimeout(function(){out("หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่")},900000)}
+["click","keydown","mousemove"].forEach(function(e){document.addEventListener(e,function(){if(tok)resetIdle()})});
+/* ---- แท็บ ---- */
+var tbs=document.querySelectorAll(".tb");
+tbs.forEach(function(b,i){b.onclick=function(){tab(i)}});
+function tab(i){tbs.forEach(function(b,j){b.setAttribute("aria-selected",i===j)});["p0","p1","p2"].forEach(function(p,j){$(p).hidden=i!==j});if(i===1)rClass();if(i===2)rSum()}
+function inRow(id,code,v,full){return'<input type="number" min="0" max="'+full+'" step="0.5" data-s="'+esc(id)+'" data-c="'+esc(code)+'" value="'+(v===undefined?"":v)+'" aria-label="คะแนน">'}
+function gt(o,f){if(o===undefined)return'<td class="g">–</td>';var g=grade(o/f*100);return'<td class="g'+(g===0?" z":"")+'">'+g+(g===0?" ติด 0":"")+"</td>"}
+function gcell(e){var i=e.target;if(!i.dataset||!i.dataset.c)return;var n=parseFloat(i.value),f=F[i.dataset.c];var td=i.closest("tr").lastChild;if(isNaN(n)||n<0||n>f){td.textContent="–";td.className="g";return}var g=grade(n/f*100);td.textContent=g+(g===0?" ติด 0":"");td.className="g"+(g===0?" z":"")}
+function gather(box,eid){var rows=[],bad="";box.querySelectorAll("input").forEach(function(i){if(i.value==="")return;var n=parseFloat(i.value),f=F[i.dataset.c];
+if(isNaN(n)||n<0||n>f){bad=bad||"คะแนนวิชา "+N[i.dataset.c]+" ต้องอยู่ระหว่าง 0 ถึง "+f;return}rows.push([i.dataset.s,i.dataset.c,n])});
+if(!bad&&!rows.length)bad="ยังไม่ได้กรอกคะแนน";err(eid,bad);return bad?null:rows}
+function save(rows,eid,msg){showLoad("กำลังบันทึกคะแนน…");
+call("saveScores",[tok,rows],function(){hideLoad();rows.forEach(function(r){(sc[r[0]]=sc[r[0]]||{})[r[1]]=r[2]});var z=rows.filter(function(r){return grade(r[2]/F[r[1]]*100)===0}).length;badge(msg+(z?"\nพบติด 0 จำนวน "+z+" รายการ ระบบบันทึกสถานะลงชีตแล้ว ต้องแก้ 0":""))},function(m){hideLoad();err(eid,"บันทึกไม่สำเร็จ: "+m)})}
+/* ---- 1 รายบุคคล ---- */
+$("sid").addEventListener("keydown",function(e){if(e.key==="Enter")$("fnd").click()});
+$("fnd").onclick=function(){var v=$("sid").value.trim();if(!studs[v]){err("e2","ไม่พบรหัสนักเรียนนี้ กรุณาตรวจสอบแล้วลองอีกครั้ง");$("one").hidden=true;return}
+err("e2");cur=v;var s=studs[v];$("wh").innerHTML="<div><span>รหัส</span> "+esc(v)+"</div><div><span>ชื่อ-สกุล</span> "+esc(s[0])+"</div><div><span>ชั้น</span> "+esc(s[1])+"</div>";
+$("orows").innerHTML=subs.map(function(x){var o=(sc[v]||{})[x[0]];return"<tr><td>"+esc(x[0])+"</td><td>"+esc(x[1])+'</td><td class="g">'+x[2]+'</td><td class="g">'+inRow(v,x[0],o,x[2])+'</td>'+gt(o,x[2])+"</tr>"}).join("");
+err("e3");$("one").hidden=false};
+$("orows").oninput=gcell;
+$("sv0").onclick=function(){var r=gather($("orows"),"e3");if(r)save(r,"e3",studs[cur][0]+" ("+cur+") · "+r.length+" รายวิชา")};
+/* ---- 2 ทั้งชั้น ---- */
+function rClass(){var code=$("s2").value,cl=$("c2").value,f=F[code];if(!code){$("crows").innerHTML="";return}
+$("crows").innerHTML=Object.keys(studs).sort().filter(function(i){return!cl||studs[i][1]===cl}).map(function(i){var o=(sc[i]||{})[code];
+return"<tr><td>"+esc(i)+"</td><td>"+esc(studs[i][0])+"</td><td>"+esc(studs[i][1])+'</td><td class="g">'+inRow(i,code,o,f)+'</td>'+gt(o,f)+"</tr>"}).join("");err("e4")}
+$("s2").onchange=rClass;$("c2").onchange=rClass;$("crows").oninput=gcell;
+$("sv1").onclick=function(){var r=gather($("crows"),"e4");if(r)save(r,"e4","วิชา "+N[$("s2").value]+" · "+r.length+" คน")};
+/* ---- 3 สรุปผล ---- */
+function list(){var code=$("s4").value,q=$("q").value.trim().toLowerCase(),f=F[code],a=[];
+Object.keys(studs).sort().forEach(function(i){var o=(sc[i]||{})[code];if(o===undefined)return;if(q&&(i+studs[i][0]).toLowerCase().indexOf(q)<0)return;a.push([i,studs[i][0],studs[i][1],o,grade(o/f*100)])});return a}
+function rSum(){var code=$("s4").value;if(!code)return;var a=list(),f=F[code],n=a.length,tot=Object.keys(studs).length;
+var v=a.map(function(r){return r[3]}),av=n?v.reduce(function(x,y){return x+y},0)/n:0;
+function sb(t,x){return'<div class="sb"><small>'+t+"</small><b>"+x+"</b></div>"}
+$("stats").innerHTML=sb("ลงคะแนนแล้ว",n+" / "+tot)+sb("ค่าเฉลี่ย",n?av.toFixed(2):"–")+sb("สูงสุด",n?Math.max.apply(null,v):"–")+sb("ต่ำสุด",n?Math.min.apply(null,v):"–")+sb("คะแนนเต็ม",f)+sb("ติด 0",a.filter(function(r){return r[4]===0}).length);
+var G=[4,3.5,3,2.5,2,1.5,1,0],cnt=G.map(function(g){return a.filter(function(r){return r[4]===g}).length}),mx=Math.max.apply(null,cnt.concat([1]));
+$("dist").innerHTML=cnt.map(function(c){return'<div class="dc">'+c+'<i style="height:'+Math.round(c/mx*90)+'%"></i></div>'}).join("");
+$("dlb").innerHTML=G.map(function(g){return"<span>เกรด "+g+"</span>"}).join("");
+$("srows").innerHTML=a.length?a.map(function(r){return"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+'</td><td class="g">'+r[3]+'</td>'+gt(r[3],f)+"</tr>"}).join(""):'<tr><td colspan="5" style="color:var(--mute)">ยังไม่มีคะแนนในวิชานี้ ไปที่แท็บลงคะแนนเพื่อเริ่มบันทึก</td></tr>'}
+$("s4").onchange=rSum;$("q").oninput=rSum;
+$("csv").onclick=function(){var code=$("s4").value,a=list();if(!a.length)return;var q=function(x){return'"'+String(x).replace(/"/g,'""')+'"'};
+var t="\uFEFFรหัสนักเรียน,ชื่อ-สกุล,ชั้น,วิชา,คะแนน,คะแนนเต็ม,เกรด,สถานะ\n"+a.map(function(r){return[q(r[0]),q(r[1]),q(r[2]),q(N[code]),r[3],F[code],r[4],r[4]===0?"ติด 0":"ปกติ"].join(",")}).join("\n");
+var l=document.createElement("a");l.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));l.download="คะแนน_"+code+".csv";document.body.appendChild(l);l.click();l.remove()};
+$("next").onclick=function(){$("badge").className="ov";if(!$("p0").hidden){$("one").hidden=true;$("sid").value="";$("sid").focus()}else if(!$("p1").hidden)rClass();else rSum()};
+/* ---- เปลี่ยนรหัสผ่าน ---- */
+$("chp").onclick=function(){["op","np","np2"].forEach(function(i){$(i).value=""});err("e5");$("pwm").className="ov show";$("op").focus()};
+$("pc").onclick=function(){$("pwm").className="ov"};
+$("ps").onclick=function(){var o=$("op").value,n=$("np").value;
+if(!o||n.length<4){err("e5","กรุณากรอกรหัสผ่านเดิม และรหัสผ่านใหม่อย่างน้อย 4 ตัวอักษร");return}
+if(n!==$("np2").value){err("e5","รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน");return}
+showLoad("กำลังเปลี่ยนรหัสผ่าน…");
+call("changePassword",[tok,o,n],function(){hideLoad();$("pwm").className="ov";badge("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว")},function(m){hideLoad();err("e5",m)})};
+/* ---- เริ่มต้น ---- */
+var t0=Date.now();
+function ready(){setTimeout(hideLoad,Math.max(0,1800-(Date.now()-t0)))}
+api("getNames",[],function(d){
+if(!d.open){$("cl").textContent=d.msg;$("cl").hidden=false;$("lf").hidden=true}
+$("tn").innerHTML='<option value="">— เลือกชื่อครู —</option>'+d.names.map(function(n){return'<option>'+esc(n)+"</option>"}).join("");ready()},
+function(m){$("cl").textContent=m;$("cl").hidden=false;$("lf").hidden=true;ready()});
+</script>
 </body>
 </html>

@@ -70,6 +70,25 @@ td.g,th.c{text-align:center}td.g{font-weight:600}
 @media (prefers-reduced-motion:reduce){.ring,.ring i,.bar u,.bx{animation:none}}
 @media (max-width:560px){.card{padding:18px}.ur{margin-left:0}}
 td.z{color:var(--err);background:rgba(179,38,30,.1)}.bx p{white-space:pre-line}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:6px;margin:10px 0;max-height:360px;overflow:auto;padding:4px}
+.bq{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:var(--field)}
+.bq b{width:30px;font-size:13px;color:var(--mute)}
+.bq button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;padding:0}
+.bq button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+#pp{display:none}
+.pg{position:relative;width:190mm;height:275mm;page-break-after:always;overflow:hidden;color:#000;background:#fff;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mk{position:absolute;width:8mm;height:8mm;background:#000}
+.ph{position:absolute;left:14mm;top:12mm;width:120mm;line-height:1.5}
+.pb{font-weight:700;font-size:15pt}.pn{font-size:8.5pt;margin-top:2mm}
+.qr{position:absolute;right:14mm;top:12mm;padding:2mm;background:#fff}
+.qr img,.qr canvas{width:30mm!important;height:30mm!important;display:block}
+.hl{position:absolute;left:12mm;right:12mm;top:60mm;border-top:.5mm solid #000}
+.bb{position:absolute;border:.3mm solid #000;border-radius:50%;box-sizing:border-box}
+.bn,.bl{position:absolute;font-size:8.5pt;line-height:4mm;height:4mm;width:8mm;font-weight:600}
+.bn{text-align:right}.bl{text-align:center}
+.bq.w{border-color:#d9a400;background:rgba(217,164,0,.2)}
+@page{size:A4;margin:10mm}
+@media print{body>*:not(#pp){display:none!important}#pp{display:block}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -87,7 +106,7 @@ td.z{color:var(--err);background:rgba(179,38,30,.1)}.bx p{white-space:pre-line}
 </section>
 
 <section class="card" id="app" hidden>
-<div class="tabs" role="tablist"><button class="tb" role="tab">ลงคะแนนรายบุคคล</button><button class="tb" role="tab">ลงคะแนนทั้งชั้น</button><button class="tb" role="tab">สรุปผลและรายงาน</button></div>
+<div class="tabs" role="tablist"><button class="tb" role="tab">ลงคะแนนรายบุคคล</button><button class="tb" role="tab">ลงคะแนนทั้งชั้น</button><button class="tb" role="tab">สรุปผลและรายงาน</button><button class="tb" role="tab">ข้อสอบและกระดาษคำตอบ</button><button class="tb" role="tab">ตรวจข้อสอบ (สแกน QR)</button></div>
 
 <div id="p0">
 <h2>ลงคะแนนรายบุคคล</h2><p class="lead">พิมพ์รหัสหรือชื่อนักเรียน แล้วกรอกคะแนนทุกวิชาที่สอน</p>
@@ -111,8 +130,29 @@ td.z{color:var(--err);background:rgba(179,38,30,.1)}.bx p{white-space:pre-line}
 <div class="dist" id="dist"></div><div class="dl" id="dlb"></div>
 <div class="tw"><table><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ชั้น</th><th class="c">คะแนน</th><th class="c">เกรด</th></tr></thead><tbody id="srows"></tbody></table></div>
 </div>
+
+<div id="p3" hidden>
+<h2>ข้อสอบและกระดาษคำตอบ</h2><p class="lead">สร้างข้อสอบพร้อมเฉลย แล้วพิมพ์กระดาษคำตอบที่มี QR Code ประจำตัวนักเรียนแต่ละคน</p>
+<div class="row"><div><label for="xs" style="margin-top:0">วิชา</label><select id="xs"></select></div><div><label for="xt" style="margin-top:0">ชื่อข้อสอบ</label><input id="xt" placeholder="เช่น สอบกลางภาค"></div></div>
+<div class="row"><div><label for="xn">จำนวนข้อ (1–100)</label><input id="xn" type="number" min="1" max="100" value="20"></div><div><label for="xc">ตัวเลือกต่อข้อ</label><select id="xc"><option value="4">4 ตัวเลือก (ก–ง)</option><option value="5">5 ตัวเลือก (ก–จ)</option></select></div><div><label for="xp">คะแนนต่อข้อ</label><input id="xp" type="number" min="0.5" step="0.5" value="1"></div></div>
+<label for="xpaste">เฉลย: แตะเลือกคำตอบที่ถูกในแต่ละข้อ หรือวางเฉลยเป็นตัวเลข 1–5 เช่น 13242…</label><input id="xpaste" inputmode="numeric" placeholder="วางเฉลยเป็นตัวเลขต่อกัน (ระบบกำหนดจำนวนข้อให้)">
+<div class="bg" id="xk"></div><p class="hint" id="xsum"></p><p class="err" id="e6" role="alert"></p><button class="btn" id="xsave">บันทึกข้อสอบ</button>
+<h2 style="margin-top:30px">ข้อสอบของฉัน</h2>
+<div class="row"><div><label for="xcl" style="margin-top:0">พิมพ์กระดาษคำตอบให้นักเรียนชั้น</label><select id="xcl"></select></div></div>
+<div class="tw"><table><thead><tr><th>ชื่อข้อสอบ</th><th>วิชา</th><th class="c">จำนวนข้อ</th><th class="c">คะแนนรวม</th><th class="c">กระดาษคำตอบ</th></tr></thead><tbody id="xl"></tbody></table></div>
+</div>
+
+<div id="p4" hidden>
+<h2>ตรวจข้อสอบด้วย QR Code</h2><p class="lead">เลือกข้อสอบ ส่องกล้องให้เห็นกระดาษทั้งแผ่น ระบบอ่าน QR และวงกลมคำตอบให้อัตโนมัติ ครูตรวจข้อที่ไฮไลต์สีเหลืองแล้วกดบันทึก</p>
+<div class="row"><div><label for="gs" style="margin-top:0">ข้อสอบ</label><select id="gs"></select></div><div><label for="gsn" style="margin-top:0">ความไวในการอ่านวงกลม</label><select id="gsn"><option value="0.2">ปกติ</option><option value="0.14">ไวมาก (อ่านรอยจาง)</option><option value="0.28">ไวน้อย (กันรอยเปื้อน)</option></select></div><button class="btn" id="gcam">เปิดกล้องสแกน</button></div>
+<div id="cam" hidden style="margin-top:14px"><video id="vid" playsinline muted style="width:100%;max-width:420px;border-radius:6px;background:#000"></video><canvas id="cv" hidden></canvas><div><button class="btn ghost" id="gstop">ปิดกล้อง</button></div></div>
+<div class="row" style="margin-top:12px"><div><label for="gm" style="margin-top:0">หรือพิมพ์รหัสนักเรียน (กรณีสแกนไม่ได้)</label><input id="gm" inputmode="numeric"></div><button class="btn" id="gmb">ตกลง</button></div>
+<p class="err" id="e7" role="alert"></p>
+<div id="gp" hidden><div class="who" id="gw"></div><p class="hint" id="gi"></p><input id="gpaste" inputmode="numeric" placeholder="หรือวางคำตอบเป็นตัวเลข 1–5 ต่อกัน ข้อที่ไม่ตอบใส่ 0"><div class="bg" id="gb"></div><p class="err" id="e8" role="alert"></p><button class="btn" id="gsave">ตรวจและบันทึกคะแนน</button></div>
+</div>
 </section>
 </main>
+<div id="pp"></div>
 
 <div class="ov" id="badge" role="dialog" aria-modal="true"><div class="bx c"><div class="ck">✓</div><h3>บันทึกสำเร็จ</h3><p id="bmsg"></p><button class="btn" id="next">ตกลง</button></div></div>
 
@@ -120,10 +160,12 @@ td.z{color:var(--err);background:rgba(179,38,30,.1)}.bx p{white-space:pre-line}
 <label for="op">รหัสผ่านเดิม</label><input id="op" type="password"><label for="np">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label><input id="np" type="password"><label for="np2">ยืนยันรหัสผ่านใหม่</label><input id="np2" type="password">
 <p class="err" id="e5" role="alert"></p><button class="btn ghost" id="pc">ยกเลิก</button><button class="btn" id="ps">บันทึกรหัสผ่านใหม่</button></div></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
 var GAS=window.google&&google.script&&google.script.run;
-var API_URL="https://script.google.com/macros/s/AKfycbweBptsJ2lsYekjlmrp6tmueVu9e3iHknECtPOR6eTQ8dbE07QQGVQiF0CAEuZaQvIFTg/exec";
+var API_URL="https://script.google.com/macros/s/AKfycbyVX3KCSTOIQCEGNhZRlnw8uWSBem3ZlgVYX-SvzQ-sv9q-c7JzhxZ7dNCtKqLijOQSKw/exec";
 function api(fn,a,ok,bad){
 if(GAS){var r=GAS.withSuccessHandler(ok).withFailureHandler(function(e){bad(e&&e.message?e.message:String(e))});r[fn].apply(r,a);return}
 fetch(API_URL,{method:"POST",body:JSON.stringify({fn:fn,args:a})}).then(function(r){return r.json()}).then(function(d){if(d.ok)ok(d.data);else bad(d.error)}).catch(function(){bad("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง")})}
@@ -150,7 +192,7 @@ var cl=[];Object.keys(studs).forEach(function(i){if(cl.indexOf(studs[i][1])<0)cl
 $("c2").innerHTML='<option value="">ทุกชั้น</option>'+cl.map(function(c){return'<option>'+esc(c)+'</option>'}).join("");
 $("dl").innerHTML=Object.keys(studs).map(function(i){return'<option value="'+esc(i)+'">'+esc(studs[i][0])+'</option>'}).join("");
 $("lg").hidden=true;$("app").hidden=false;tab(0);resetIdle()}
-function out(m){if(tok)api("logout",[tok],function(){},function(){});tok="";me="";sc={};clearTimeout(idle);
+function out(m){stopCam();EX=[];XK=[];$("xs").innerHTML="";$("xcl").innerHTML="";if(tok)api("logout",[tok],function(){},function(){});tok="";me="";sc={};clearTimeout(idle);
 $("ur").hidden=true;$("app").hidden=true;$("lg").hidden=false;$("one").hidden=true;$("sid").value="";$("badge").className="ov";$("pwm").className="ov";err("e1",m||"")}
 $("lo").onclick=function(){out("")};
 function resetIdle(){clearTimeout(idle);idle=setTimeout(function(){out("หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่")},900000)}
@@ -158,7 +200,7 @@ function resetIdle(){clearTimeout(idle);idle=setTimeout(function(){out("หม�
 /* ---- แท็บ ---- */
 var tbs=document.querySelectorAll(".tb");
 tbs.forEach(function(b,i){b.onclick=function(){tab(i)}});
-function tab(i){tbs.forEach(function(b,j){b.setAttribute("aria-selected",i===j)});["p0","p1","p2"].forEach(function(p,j){$(p).hidden=i!==j});if(i===1)rClass();if(i===2)rSum()}
+function tab(i){stopCam();tbs.forEach(function(b,j){b.setAttribute("aria-selected",i===j)});["p0","p1","p2","p3","p4"].forEach(function(p,j){$(p).hidden=i!==j});if(i===1)rClass();if(i===2)rSum();if(i===3)rEx();if(i===4)rGrade()}
 function inRow(id,code,v,full){return'<input type="number" min="0" max="'+full+'" step="0.5" data-s="'+esc(id)+'" data-c="'+esc(code)+'" value="'+(v===undefined?"":v)+'" aria-label="คะแนน">'}
 function gt(o,f){if(o===undefined)return'<td class="g">–</td>';var g=grade(o/f*100);return'<td class="g'+(g===0?" z":"")+'">'+g+(g===0?" ติด 0":"")+"</td>"}
 function gcell(e){var i=e.target;if(!i.dataset||!i.dataset.c)return;var n=parseFloat(i.value),f=F[i.dataset.c];var td=i.closest("tr").lastChild;if(isNaN(n)||n<0||n>f){td.textContent="–";td.className="g";return}var g=grade(n/f*100);td.textContent=g+(g===0?" ติด 0":"");td.className="g"+(g===0?" z":"")}
@@ -196,7 +238,106 @@ $("s4").onchange=rSum;$("q").oninput=rSum;
 $("csv").onclick=function(){var code=$("s4").value,a=list();if(!a.length)return;var q=function(x){return'"'+String(x).replace(/"/g,'""')+'"'};
 var t="\uFEFFรหัสนักเรียน,ชื่อ-สกุล,ชั้น,วิชา,คะแนน,คะแนนเต็ม,เกรด,สถานะ\n"+a.map(function(r){return[q(r[0]),q(r[1]),q(r[2]),q(N[code]),r[3],F[code],r[4],r[4]===0?"ติด 0":"ปกติ"].join(",")}).join("\n");
 var l=document.createElement("a");l.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));l.download="คะแนน_"+code+".csv";document.body.appendChild(l);l.click();l.remove()};
-$("next").onclick=function(){$("badge").className="ov";if(!$("p0").hidden){$("one").hidden=true;$("sid").value="";$("sid").focus()}else if(!$("p1").hidden)rClass();else rSum()};
+$("next").onclick=function(){$("badge").className="ov";if(!$("p0").hidden){$("one").hidden=true;$("sid").value="";$("sid").focus()}else if(!$("p1").hidden)rClass();else if(!$("p3").hidden)rEx();else if(!$("p4").hidden)gNext();else rSum()};
+/* ---- ข้อสอบและตรวจด้วย QR ---- */
+var CH=["ก","ข","ค","ง","จ"],EX=[],XK=[],GA=[],stm=null,gsid="",usedCam=false,FL=[];
+function bgrid(box,n,ch,st,cb){box.innerHTML="";for(var i=0;i<n;i++){var d=document.createElement("div");d.className="bq";var b=document.createElement("b");b.textContent=(i+1)+".";d.appendChild(b);for(var c=1;c<=ch;c++){var k=document.createElement("button");k.type="button";k.textContent=CH[c-1];k.dataset.q=i;k.dataset.v=c;if(st[i]===c)k.className="on";d.appendChild(k)}box.appendChild(d)}
+box.onclick=function(e){var k=e.target;if(k.dataset&&k.dataset.q!==undefined){var q=+k.dataset.q,v=+k.dataset.v;st[q]=st[q]===v?0:v;[].forEach.call(k.parentNode.querySelectorAll("button"),function(x){x.className=(+x.dataset.v===st[q])?"on":""});if(cb)cb(q)}}}
+function xset(){return{n:Math.max(1,Math.min(100,parseInt($("xn").value)||1)),ch:+$("xc").value,p:parseFloat($("xp").value)||0}}
+function xsum(){var o=xset(),f=XK.filter(Boolean).length,full=F[$("xs").value];$("xsum").textContent="ตั้งเฉลยแล้ว "+f+" / "+o.n+" ข้อ · คะแนนรวมข้อสอบ "+(o.n*o.p)+(full?" · ระบบปรับสัดส่วนเป็นคะแนนเต็มวิชา "+full+" ให้อัตโนมัติ":"")}
+function rKey(){var o=xset();while(XK.length<o.n)XK.push(0);XK.length=o.n;XK=XK.map(function(v){return v>o.ch?0:v});bgrid($("xk"),o.n,o.ch,XK,xsum);xsum()}
+["xn","xc","xp"].forEach(function(i){$(i).oninput=rKey;$(i).onchange=rKey});$("xs").onchange=xsum;
+$("xpaste").oninput=function(){var s=$("xpaste").value.replace(/\D/g,"");if(!s)return;$("xn").value=Math.min(100,s.length);var o=xset();XK=[];for(var i=0;i<o.n;i++){var v=+s.charAt(i);XK.push(v>=1&&v<=o.ch?v:0)}bgrid($("xk"),o.n,o.ch,XK,xsum);xsum()};
+$("xsave").onclick=function(){var o=xset(),t=$("xt").value.trim(),code=$("xs").value;
+if(!code||!t){err("e6","กรุณาเลือกวิชาและตั้งชื่อข้อสอบ");return}
+if(!o.p){err("e6","กรุณากรอกคะแนนต่อข้อ");return}
+if(XK.some(function(v){return!v})){err("e6","ยังตั้งเฉลยไม่ครบทุกข้อ");return}
+err("e6");showLoad("กำลังบันทึกข้อสอบ…");
+call("saveExam",[tok,{code:code,title:t,n:o.n,ch:o.ch,pts:o.p,key:XK.join("")}],function(){hideLoad();$("xt").value="";badge("บันทึกข้อสอบ "+t+" แล้ว\nพิมพ์กระดาษคำตอบได้ที่รายการด้านล่าง")},function(m){hideLoad();err("e6",m)})};
+function loadEx(){api("listExams",[tok],function(d){EX=d;var cu=$("gs").value;
+$("gs").innerHTML=EX.map(function(e){return'<option value="'+esc(e.id)+'">'+esc(e.title+" ("+e.code+")")+"</option>"}).join("");if(cu)$("gs").value=cu;
+$("xl").innerHTML=EX.length?EX.map(function(e){return"<tr><td>"+esc(e.title)+"</td><td>"+esc(e.code+" "+(N[e.code]||""))+'</td><td class="g">'+e.n+'</td><td class="g">'+(e.n*e.pts)+'</td><td class="g"><button class="btn" style="margin:0;padding:6px 14px" data-p="'+esc(e.id)+'">พิมพ์กระดาษ</button></td></tr>'}).join(""):'<tr><td colspan="5" style="color:var(--mute)">ยังไม่มีข้อสอบ สร้างข้อสอบด้านบนเพื่อเริ่มต้น</td></tr>'},function(m){err("e6",m)})}
+function rEx(){if(!$("xs").options.length)$("xs").innerHTML=subs.map(function(s){return'<option value="'+esc(s[0])+'">'+esc(s[0]+" "+s[1])+"</option>"}).join("");
+if(!$("xcl").options.length)$("xcl").innerHTML=$("c2").innerHTML;rKey();loadEx()}
+function rGrade(){loadEx()}
+$("xl").onclick=function(e){var id=e.target.dataset&&e.target.dataset.p;if(id)pr(id)};
+function lay(n,ch){var nc=n>60?3:2,rows=Math.ceil(n/nc),p=Math.min(8,188/rows),d=Math.min(5.2,p*.78),cw=162/nc,B=[];
+for(var i=0;i<n;i++){var c=Math.floor(i/rows),r=i%rows,x0=14+c*cw,cy=74+(r+.5)*p,a=[];for(var k=0;k<ch;k++)a.push([x0+13+k*8,cy]);B.push({x0:x0,cy:cy,b:a})}
+return{nc:nc,rows:rows,p:p,d:d,cw:cw,B:B}}
+function hom(f,t){var A=[],b=[];for(var i=0;i<4;i++){var x=f[i][0],y=f[i][1],u=t[i][0],v=t[i][1];A.push([x,y,1,0,0,0,-x*u,-y*u]);b.push(u);A.push([0,0,0,x,y,1,-x*v,-y*v]);b.push(v)}
+for(var c=0;c<8;c++){var m=c,r,k;for(r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;var T=A[c];A[c]=A[m];A[m]=T;T=b[c];b[c]=b[m];b[m]=T;
+for(r=c+1;r<8;r++){var q=A[r][c]/A[c][c];for(k=c;k<8;k++)A[r][k]-=q*A[c][k];b[r]-=q*b[c]}}
+var h=[];for(c=7;c>=0;c--){var s=b[c];for(k=c+1;k<8;k++)s-=A[c][k]*h[k];h[c]=s/A[c][c]}return h}
+function hp(h,x,y){var w=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]}
+/* อ่านวงกลมจากภาพ: หาจุดดำ 4 มุม -> ปรับภาพให้ตรง -> วัดความเข้มในแต่ละวง */
+function omr(im,loc,ex){var W=im.width,H=im.height,D=im.data,n=W*H,g=new Uint8Array(n),i,j;
+for(i=0,j=0;i<n;i++,j+=4)g[i]=(D[j]*77+D[j+1]*150+D[j+2]*29)>>8;
+var ppm=Math.hypot(loc.topRightCorner.x-loc.topLeftCorner.x,loc.topRightCorner.y-loc.topLeftCorner.y)/30;
+if(ppm<2.2)return{msg:"ภาพเล็กเกินไป ขยับมือถือให้ใกล้กระดาษขึ้นเล็กน้อย"};
+var hs=new Uint32Array(256),tot=Math.ceil(n/7),acc=0,P=255;for(i=0;i<n;i+=7)hs[g[i]]++;
+for(i=0;i<256;i++){acc+=hs[i];if(acc>=tot*.85){P=i;break}}
+var thr=P*.42,ms=8*ppm,mk=new Uint8Array(n),st=new Int32Array(n),cand=[];
+for(i=0;i<n;i++)mk[i]=g[i]<thr?1:0;
+for(var s0=0;s0<n;s0++){if(mk[s0]!==1)continue;var sp=0,x0=W,x1=0,y0=H,y1=0,ar=0;st[sp++]=s0;mk[s0]=2;
+while(sp){var p=st[--sp],px=p%W,py=(p-px)/W;ar++;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;
+if(px>0&&mk[p-1]===1){mk[p-1]=2;st[sp++]=p-1}if(px<W-1&&mk[p+1]===1){mk[p+1]=2;st[sp++]=p+1}if(py>0&&mk[p-W]===1){mk[p-W]=2;st[sp++]=p-W}if(py<H-1&&mk[p+W]===1){mk[p+W]=2;st[sp++]=p+W}}
+var bw=x1-x0+1,bh=y1-y0+1;
+if(bw>ms*.5&&bw<ms*1.7&&bh>ms*.5&&bh<ms*1.7&&bw/bh>.65&&bw/bh<1.5&&ar/(bw*bh)>.75)cand.push([(x0+x1)/2,(y0+y1)/2])}
+if(cand.length<4)return{msg:"ยังไม่เห็นจุดดำที่มุมกระดาษครบ 4 จุด ให้ถ่ายให้เห็นกระดาษทั้งแผ่น ไม่ให้นิ้วบังมุม"};
+function pk(f){return cand.slice().sort(function(a,b){return f(a)-f(b)})[0]}
+var TL=pk(function(a){return a[0]+a[1]}),BR=pk(function(a){return-a[0]-a[1]}),TR=pk(function(a){return a[1]-a[0]}),BL=pk(function(a){return a[0]-a[1]});
+var wpx=Math.hypot(TR[0]-TL[0],TR[1]-TL[1]);
+if(TL===TR||TL===BL||BR===TR||BR===BL||TL===BR||TR===BL||wpx<182*ppm*.6||wpx>182*ppm*1.5)return{msg:"ตำแหน่งจุดมุมไม่ตรงกับกระดาษ ลองถ่ายใหม่ให้ตรงขึ้น"};
+var h=hom([[0,0],[182,0],[0,267],[182,267]],[TL,TR,BL,BR]),L=lay(ex.n,ex.ch),means=[],all=[],q,k;
+for(q=0;q<ex.n;q++){var row=[];for(k=0;k<ex.ch;k++){var b=L.B[q].b[k],c0=hp(h,b[0]-4,b[1]-4),c1=hp(h,b[0]-3,b[1]-4),u=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),rr=L.d/2*.6*u,sum=0,cnt=0;
+for(var yy=Math.floor(c0[1]-rr);yy<=c0[1]+rr;yy++)for(var xx=Math.floor(c0[0]-rr);xx<=c0[0]+rr;xx++){if(xx<0||yy<0||xx>=W||yy>=H)continue;if((xx-c0[0])*(xx-c0[0])+(yy-c0[1])*(yy-c0[1])>rr*rr)continue;sum+=g[yy*W+xx];cnt++}
+var m=cnt?sum/cnt:255;row.push(m);all.push(m)}means.push(row)}
+all.sort(function(a,b){return a-b});
+var med=all[all.length>>1],T=parseFloat($("gsn").value)||.2,ans=[],fl=[],am=0,bl=0;
+for(q=0;q<ex.n;q++){var r2=means[q],ref=Math.max(med,Math.max.apply(null,r2)),dk=r2.map(function(v){return(ref-v)/ref}),mx=Math.max.apply(null,dk),ms2=[];
+dk.forEach(function(d,k){if(d>=T)ms2.push(k)});
+if(ms2.length===1){ans.push(ms2[0]+1);fl.push("")}
+else if(ms2.length>1){ans.push(0);fl.push("ซ้ำ");am++}
+else if(mx>=T*.55){ans.push(dk.indexOf(mx)+1);fl.push("จาง");am++}
+else{ans.push(0);fl.push("");bl++}}
+return{ok:true,ans:ans,fl:fl,am:am,bl:bl}}
+function pr(id){var ex=EX.filter(function(e){return e.id===id})[0],cl=$("xcl").value;if(!ex)return;
+var ids=Object.keys(studs).sort().filter(function(i){return!cl||studs[i][1]===cl});if(!ids.length){err("e6","ไม่มีนักเรียนในชั้นที่เลือก");return}
+var L=lay(ex.n,ex.ch),q="",c,k;
+for(c=0;c<L.nc;c++)for(k=0;k<ex.ch;k++)q+='<div class="bl" style="left:'+(14+c*L.cw+13+k*8-4)+'mm;top:63.5mm">'+CH[k]+"</div>";
+L.B.forEach(function(o,i){q+='<div class="bn" style="left:'+o.x0+'mm;top:'+(o.cy-2)+'mm">'+(i+1)+"</div>";o.b.forEach(function(p){q+='<div class="bb" style="left:'+(p[0]-L.d/2)+'mm;top:'+(p[1]-L.d/2)+'mm;width:'+L.d+'mm;height:'+L.d+'mm"></div>'})});
+var mk='<div class="mk" style="left:0;top:0"></div><div class="mk" style="right:0;top:0"></div><div class="mk" style="left:0;bottom:0"></div><div class="mk" style="right:0;bottom:0"></div><div class="hl"></div>';
+var h="";ids.forEach(function(i){h+='<div class="pg">'+mk+'<div class="ph"><div class="pb">TEL Hub · กระดาษคำตอบ</div><div>ข้อสอบ: '+esc(ex.title)+"</div><div>วิชา: "+esc(ex.code+" "+(N[ex.code]||""))+"</div><div>ชื่อ-สกุล: "+esc(studs[i][0])+"</div><div>รหัส: "+esc(i)+" · ชั้น: "+esc(studs[i][1])+'</div><div class="pn">ระบายวงกลมให้เต็มเพียงข้อละ 1 ตัวเลือก ใช้ดินสอ 2B หรือปากกาดำ ห้ามพับหรือขีดทับ QR Code และจุดดำที่มุมกระดาษ</div></div><div class="qr" data-s="'+esc(i)+'"></div>'+q+"</div>"});
+$("pp").innerHTML=h;
+[].forEach.call($("pp").querySelectorAll(".qr"),function(d){new QRCode(d,{text:"TEL|"+ex.id+"|"+d.dataset.s,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})});
+setTimeout(function(){window.print()},500)}
+function cx(){return EX.filter(function(e){return e.id===$("gs").value})[0]}
+$("gcam").onclick=startCam;$("gstop").onclick=stopCam;
+function startCam(){err("e7");if(!cx()){err("e7","กรุณาเลือกข้อสอบก่อน (หรือสร้างข้อสอบในแท็บข้อสอบ)");return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){err("e7","เบราว์เซอร์นี้ไม่รองรับกล้อง กรุณาพิมพ์รหัสนักเรียนแทน");return}
+usedCam=true;$("gp").hidden=true;
+navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1920},height:{ideal:1080}}}).then(function(s){stm=s;var v=$("vid");v.srcObject=s;v.play();$("cam").hidden=false;scanLoop()}).catch(function(){err("e7","เปิดกล้องไม่ได้ กรุณาอนุญาตการใช้กล้อง หรือพิมพ์รหัสนักเรียนแทน")})}
+function stopCam(){if(stm){stm.getTracks().forEach(function(t){t.stop()});stm=null}$("cam").hidden=true}
+function scanLoop(){if(!stm)return;var v=$("vid");
+if(v.readyState===v.HAVE_ENOUGH_DATA&&window.jsQR){var c=$("cv"),x=c.getContext("2d",{willReadFrequently:true});c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);
+var im=x.getImageData(0,0,c.width,c.height),r=jsQR(im.data,c.width,c.height);
+if(r&&r.data){var p=r.data.split("|");if(p[0]==="TEL"&&p.length===3){var e=EX.filter(function(z){return z.id===p[1]})[0];
+if(!e){stopCam();err("e7","QR นี้ไม่ใช่ข้อสอบของคุณครู หรือยังไม่ได้สร้างข้อสอบนี้ในระบบ");return}
+var o=omr(im,r.location,e);if(o&&o.ok){stopCam();$("gs").value=e.id;openPaper(p[2],o);return}
+err("e7",o?o.msg:"อ่านภาพไม่สำเร็จ")}}}
+setTimeout(scanLoop,250)}
+$("gmb").onclick=function(){if(!cx()){err("e7","กรุณาเลือกข้อสอบก่อน");return}usedCam=false;openPaper($("gm").value.trim())};
+function openPaper(sid,pre){var e=cx();if(!studs[sid]){err("e7","ไม่พบรหัสนักเรียน "+sid);return}err("e7");gsid=sid;GA=[];FL=[];for(var i=0;i<e.n;i++){GA.push(pre?pre.ans[i]:0);FL.push(pre?pre.fl[i]:"")}
+$("gw").innerHTML="<div><span>นักเรียน</span> "+esc(studs[sid][0])+"</div><div><span>รหัส</span> "+esc(sid)+"</div><div><span>ชั้น</span> "+esc(studs[sid][1])+"</div><div><span>ข้อสอบ</span> "+esc(e.title)+" ("+e.n+" ข้อ)</div>";
+$("gi").textContent=pre?"อ่านจากกล้องแล้ว: ตอบ "+(e.n-pre.bl-pre.am)+" ข้อ · ไม่ได้ตอบ "+pre.bl+" ข้อ · ไม่ชัด "+pre.am+" ข้อ (ไฮไลต์สีเหลือง กรุณาตรวจและแตะแก้ก่อนบันทึก)":"";
+$("gpaste").value="";err("e8");bgrid($("gb"),e.n,e.ch,GA,function(q){FL[q]="";var d=$("gb").children[q];if(d)d.classList.remove("w")});
+FL.forEach(function(f,i){if(f){var d=$("gb").children[i];d.classList.add("w");d.title=f}});
+$("gp").hidden=false;$("gp").scrollIntoView({behavior:"smooth"})}
+$("gpaste").oninput=function(){var e=cx(),s=$("gpaste").value.replace(/\D/g,"");GA=[];for(var i=0;i<e.n;i++){var v=+s.charAt(i);GA.push(v>=1&&v<=e.ch?v:0)}bgrid($("gb"),e.n,e.ch,GA)};
+$("gsave").onclick=function(){var e=cx();showLoad("กำลังตรวจข้อสอบ…");
+call("gradeExam",[tok,e.id,gsid,GA.join("")],function(d){hideLoad();(sc[gsid]=sc[gsid]||{})[e.code]=d.score;$("gp").hidden=true;
+badge(studs[gsid][0]+"\nได้ "+d.raw+" / "+d.max+" คะแนน บันทึกเข้าวิชาเป็น "+d.score+" / "+d.full+" เกรด "+d.grade+(d.zero?"\nติด 0 ต้องแก้ 0 สถานะบันทึกลงชีตแล้ว":"")+(d.wrong.length?"\nข้อที่ผิดหรือไม่ได้ตอบ: "+d.wrong.join(", "):"\nถูกทุกข้อ"))},function(m){hideLoad();err("e8",m)})};
+function gNext(){if(usedCam)startCam()}
 /* ---- เปลี่ยนรหัสผ่าน ---- */
 $("chp").onclick=function(){["op","np","np2"].forEach(function(i){$(i).value=""});err("e5");$("pwm").className="ov show";$("op").focus()};
 $("pc").onclick=function(){$("pwm").className="ov"};
